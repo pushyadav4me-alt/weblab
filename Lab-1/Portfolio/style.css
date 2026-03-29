@@ -1,0 +1,66 @@
+body {
+  background-color: #eef2f7;
+  font-family: Arial;
+  margin: 0;
+}
+
+/*Main container*/
+.container {
+  width: 55%;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  margin-top: 60px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/*image*/
+.profile {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  margin-top: 10px;
+  border: 3px solid #ccc;
+}
+
+/*Headings*/
+h1 {
+  color: #222;
+  margin-bottom: 5px;
+}
+
+h2 {
+  color: #444;
+  margin-top: 25px;
+}
+
+/*Text*/
+p {
+  color: #555;
+  font-size: 20px;
+}
+
+/*Projects*/
+.project {
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  margin-top: 12px;
+  background-color: #fafafa;
+  border-radius: 5px;
+  text-align: left;
+}
+
+/* Subtle hover */
+.project:hover {
+  background-color: #5f9bdb;
+}
+
+/* Divider */
+hr {
+  border: none;
+  height: 1px;
+  background: #05020200;
+  margin: 25px 0;
+}

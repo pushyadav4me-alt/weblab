@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap");
+
+:root {
+  --bg-1: #f5f7ff;
+  --bg-2: #eaf5ff;
+  --card: #ffffff;
+  --text: #1f2533;
+  --muted: #5f6b84;
+  --line: #d9e0ee;
+  --primary: #0b67f5;
+  --primary-hover: #0958cf;
+  --shadow: 0 18px 40px rgba(14, 31, 53, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 10%, #d6e8ff 0%, transparent 36%),
+    radial-gradient(circle at 85% 90%, #c8f4ef 0%, transparent 33%),
+    linear-gradient(140deg, var(--bg-1), var(--bg-2));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(440px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 26px 22px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin: 8px 0;
+  font-size: 0.98rem;
+  outline: none;
+  background: #fcfdff;
+}
+
+.field:focus {
+  border-color: #a7c8ff;
+  box-shadow: 0 0 0 3px rgba(11, 103, 245, 0.15);
+}
+
+.btn {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    transform 0.08s ease;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.meta {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px 16px;
+  }
+}

@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/static/style.css" />
+
+<main class="panel">
+  <h2>Welcome Back</h2>
+  <p class="subtitle">Sign in to continue managing your tasks.</p>
+
+  <label for="u">Username</label>
+  <input id="u" placeholder="Enter your username" />
+
+  <label for="p">Password</label>
+  <input id="p" type="password" placeholder="Enter your password" />
+
+  <button onclick="login()">Login</button>
+  <p class="helper">New here? <a href="/register">Create an account</a></p>
+</main>
+
+<script>
+  async function login() {
+    const response = await fetch(`/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: u.value, password: p.value }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.access_token) {
+      alert(data.detail || "Login failed");
+      return;
+    }
+
+    localStorage.setItem("token", data.access_token);
+    location.href = "/todo";
+  }
+</script>

@@ -1,0 +1,85 @@
+<link rel="stylesheet" href="/static/style.css" />
+
+<main class="panel">
+  <h2>My Todo List</h2>
+  <p class="subtitle">Add what matters, one task at a time.</p>
+
+  <div class="row">
+    <input id="t" placeholder="Add a new task..." />
+    <button onclick="add()">Add</button>
+  </div>
+
+  <ul id="list"></ul>
+</main>
+
+<script>
+  function decodeBase64Url(input) {
+    let base64 = input.replace(/-/g, "+").replace(/_/g, "/");
+    while (base64.length % 4 !== 0) {
+      base64 += "=";
+    }
+    return atob(base64);
+  }
+
+  function getId() {
+    let token = localStorage.getItem("token");
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload = token.split(".")[1];
+      return JSON.parse(decodeBase64Url(payload)).user_id;
+    } catch {
+      return null;
+    }
+  }
+
+  async function load() {
+    let id = getId();
+    if (!id) {
+      location.href = "/login";
+      return;
+    }
+
+    const response = await fetch(`/api/todo/${id}`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.detail || "Failed to load todos");
+      return;
+    }
+
+    list.innerHTML = "";
+    data.forEach((x) => {
+      let li = document.createElement("li");
+      li.innerText = x.title;
+      list.appendChild(li);
+    });
+  }
+
+  async function add() {
+    let id = getId();
+    if (!id) {
+      location.href = "/login";
+      return;
+    }
+
+    const response = await fetch(`/api/todo`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: t.value, user_id: id }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      alert(data.detail || "Failed to add todo");
+      return;
+    }
+
+    t.value = "";
+    await load();
+  }
+
+  load();
+</script>

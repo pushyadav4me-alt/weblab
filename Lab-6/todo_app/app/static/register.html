@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/static/style.css" />
+
+<main class="panel">
+  <h2>Create Account</h2>
+  <p class="subtitle">Register once and keep your todos organized.</p>
+
+  <label for="u">Username</label>
+  <input id="u" placeholder="Choose a username" />
+
+  <label for="p">Password</label>
+  <input id="p" type="password" placeholder="Create a password" />
+
+  <button onclick="reg()">Register</button>
+  <p class="helper">
+    Already have an account? <a href="/login">Go to login</a>
+  </p>
+</main>
+
+<script>
+  async function reg() {
+    const response = await fetch(`/api/auth/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: u.value, password: p.value }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      alert(data.detail || "Registration failed");
+      return;
+    }
+
+    alert(data.msg || "Registered");
+  }
+</script>
